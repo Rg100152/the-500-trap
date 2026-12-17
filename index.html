@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE ₹500 TRAP — Independent Digital Safety Investigation</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+<!-- Header banner -->
+<div class="header-banner">
+  <h1>THE ₹500 TRAP</h1>
+  <div class="sub">Independent Digital Safety Investigation</div>
+</div>
+<div class="marquee-bar">
+  <marquee behavior="scroll" direction="left" scrollamount="6">⚠ EDUCATIONAL INVESTIGATION ONLY — NO SCREENSHOTS — ALL CLAIMS LABELLED — VERIFY BEFORE YOU TRUST ⚠</marquee>
+</div>
+
+<!-- Under construction -->
+<div class="under-construction">
+  🚧 UNDER CONSTRUCTION 🚧
+  <p>This investigation is ongoing. New findings are added as they are verified.</p>
+</div>
+
+<!-- Mobile nav toggle -->
+<button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">☰ Menu</button>
+
+<!-- Layout table -->
+<table class="layout-table">
+<tr>
+<td class="sidebar-cell" id="sidebar-cell">
+  <nav class="sidebar" aria-label="Main navigation">
+    <h3>📁 MAIN MENU</h3>
+    <ul>
+      <li><a href="#home">▶ Home</a></li>
+      <li><a href="#executive">▶ Executive Summary</a></li>
+      <li><a href="#story">▶ The Story</a></li>
+      <li><a href="#timeline">▶ Timeline</a></li>
+      <li><a href="#fraud">▶ How the Fraud Worked</a></li>
+      <li><a href="#tech">▶ Technical Details</a></li>
+      <li><a href="#redflags">▶ Red Flags</a></li>
+      <li><a href="#checklist">▶ Safety Checklist</a></li>
+      <li><a href="#findings">▶ Findings</a></li>
+      <li><a href="#evidence">▶ Evidence Gallery</a></li>
+      <li><a href="#about">▶ About Researcher</a></li>
+    </ul>
+    <div class="divider"></div>
+    <ul>
+      <li><a href="https://github.com/Rg100152" target="_blank" rel="noopener">🔗 GitHub</a></li>
+    </ul>
+  </nav>
+</td>
+<td class="content-cell">
+
+  <!-- Hero -->
+  <section class="section hero" id="home">
+    <h1>THE ₹500 TRAP</h1>
+    <h2>How a suspicious reward app promised ₹500 in 24 hours and then asked for WhatsApp access and call forwarding</h2>
+    <div style="text-align:center;margin:8px 0;">
+      <a class="btn" href="#story">📖 Read the Full Story ↓</a>
+      <button class="btn" id="copy-summary-btn" aria-label="Copy report summary">📋 Copy Report Summary</button>
+    </div>
+    <p class="note">No screenshots are published. Every claim is labelled Reported, Observed, or Unverified.</p>
+  </section>
+
+  <hr class="thick">
+
+  <!-- Executive Summary -->
+  <section class="section" id="executive">
+    <h2>Executive Summary</h2>
+    <table class="cards-table">
+      <tr>
+        <td>
+          <div class="card-title">💰 CLAIMED REWARD</div>
+          <div class="card-value">₹500</div>
+          <div class="card-status">Reported</div>
+        </td>
+        <td>
+          <div class="card-title">⏰ CLAIMED TIME</div>
+          <div class="card-value">24 Hours</div>
+          <div class="card-status">Never verified</div>
+        </td>
+        <td>
+          <div class="card-title">📱 PLATFORM</div>
+          <div class="card-value">Android APK</div>
+          <div class="card-status">Sideloaded</div>
+        </td>
+        <td>
+          <div class="card-title">⚠️ MAIN CONCERN</div>
+          <div class="card-value">Account + Phone Access</div>
+          <div class="card-status">WhatsApp linking + forwarding</div>
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <hr class="thick">
+
+  <!-- The Story -->
+  <section class="section" id="story">
+    <h2>The Story</h2>
+    <p style="font-style:italic;margin-bottom:8px;">What Actually Happened</p>
+
+    <div class="story-item">
+      <h3>[1] THE DOWNLOAD <span class="status-tag">[Reported]</span></h3>
+      <p>It started with a message promising ₹500 in 24 hours. The APK arrived outside the Play Store — shared as a file, not a link to a verified listing. There was no developer page, no review history, no privacy policy. On Android, installing an app from outside the Play Store means the user is personally vouching for the file. That is the first moment the trust boundary breaks.</p>
+    </div>
+
+    <div class="story-item">
+      <h3>[2] THE ACCOUNT SCREEN <span class="status-tag">[Observed]</span></h3>
+      <p>The app opened a bare registration interface. The tester entered a trivial username and password — Admin / Admin@101011 — expecting the app to reject it. It did not. A dashboard appeared immediately. This is where a careful investigator stops and asks: does the app accept any credentials? Is there a hidden default account? Is the registration logic broken? None of these can be confirmed from one session. What we can say is that a production reward app should never let a user in with a guessable admin-style login.</p>
+    </div>
+
+    <div class="story-item">
+      <h3>[3] THE REWARD SCREEN <span class="status-tag">[Reported]</span></h3>
+      <p>The dashboard displayed the promise again: ₹500 would be credited within 24 hours after completing the required steps. No terms. No payment method. No transaction ID format. No way to check status later. A legitimate payout system always shows a trail — this one showed only a countdown feeling.</p>
+    </div>
+
+    <div class="story-item">
+      <h3>[4] THE WHATSAPP LINKING REQUEST <span class="status-tag">[Reported]</span></h3>
+      <p>The app then opened WhatsApp's Linked Devices flow. In plain terms, linking a device means granting that device access to the account — its chats, its contacts, and the ability to send messages as the user. A reward app has no legitimate reason to ask for this. This was the moment the case shifted from "suspicious app" to "potential account takeover vector."</p>
+    </div>
+
+    <div class="story-item">
+      <h3>[5] THE FORWARDING REQUEST <span class="status-tag">[Reported]</span></h3>
+      <p>Next came an automated prompt involving call and message forwarding to another mobile number. Call forwarding silently redirects incoming calls. SMS forwarding silently redirects incoming texts — including one-time passwords from banks, UPI apps, and other services. Forwarding to a number the user does not control is, by itself, a red flag serious enough to stop the entire process. No instructions for enabling forwarding are reproduced in this report, by design.</p>
+    </div>
+
+    <div class="story-item">
+      <h3>[6] THE ₹500 THAT NEVER CAME <span class="status-tag">[Unverified]</span></h3>
+      <p>After the requested actions were completed, the app repeated the same claim: ₹500 would be credited within 24 hours. No payment was observed during the testing window. The app operator's identity remains unknown, and no evidence of a legitimate payment mechanism was found.</p>
+    </div>
+
+    <div class="pattern-box">
+      <strong>THE PATTERN</strong><br>
+      Read as a chain, the sequence is not random. Each step lowers the user's guard and raises the attacker's access:<br><br>
+      Install → Trust → Dashboard → Link Device → Forward Calls/SMS → Wait for Money That Never Arrives<br><br>
+      <strong>The ₹500 is not the product. The ₹500 is the price tag placed on the user's account access.</strong>
+    </div>
+  </section>
+
+  <hr class="thick">
+
+  <!-- Timeline -->
+  <section class="section" id="timeline">
+    <h2>Incident Timeline</h2>
+    <p style="font-style:italic;margin-bottom:6px;">Click any row to highlight it.</p>
+    <table class="timeline-table">
+      <thead>
+        <tr>
+          <th style="width:60px;">STEP</th>
+          <th style="width:180px;">EVENT</th>
+          <th>RISK</th>
+          <th style="width:110px;">STATUS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>APK Download</td>
+          <td>Unknown source, no Play Store verification</td>
+          <td>Reported</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Account Creation</td>
+          <td>Guessable admin credentials</td>
+          <td>Observed</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Dashboard Access</td>
+          <td>Auth bypass unverified</td>
+          <td>Observed</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>WhatsApp Linking Prompt</td>
+          <td>Unknown device access</td>
+          <td>Reported</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Forwarding Prompt</td>
+          <td>OTP + call interception</td>
+          <td>Reported</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>₹500 Reward Claim</td>
+          <td>No payment ever verified</td>
+          <td>Unverified</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <hr class="thick">
+
+  <!-- How the Fraud Worked -->
+  <section class="section" id="fraud">
+    <h2>How the Fraud Worked</h2>
+    <p style="font-style:italic;margin-bottom:6px;">The attacker's playbook, step by step.</p>
+
+    <div class="strategy-box">
+      <h3>[1] THE BAIT</h3>
+      <p>A realistic, time-limited reward. ₹500. 24 hours. "Just complete a few steps." A short deadline stops the user from thinking critically.</p>
+    </div>
+    <div class="strategy-box">
+      <h3>[2] THE DELIVERY</h3>
+      <p>Sideloaded APK outside the Play Store. No developer footprint. No reviews to warn victims. No privacy policy to read.</p>
+    </div>
+    <div class="strategy-box">
+      <h3>[3] THE TRUST BRIDGE</h3>
+      <p>A trivial login works. The app looks "functional." The user feels it is real. The dashboard confirms the reward is "processing."</p>
+    </div>
+    <div class="strategy-box">
+      <h3>[4] THE DEVICE LINK</h3>
+      <p>WhatsApp Linked Devices. Now the attacker can read every chat, every contact, and send messages as the user — all without touching the user's phone again.</p>
+    </div>
+    <div class="strategy-box">
+      <h3>[5] THE SILENT REDIRECT</h3>
+      <p>Call and SMS forwarding to the attacker's number. OTPs from banks and UPI apps flow to the attacker. Private calls go to the attacker. The user's phone looks normal.</p>
+    </div>
+    <div class="strategy-box">
+      <h3>[6] THE VANISHING PAYOUT</h3>
+      <p>24 hours pass. No money. The app ignores the user. The attacker already has what they wanted: chat access, OTP interception, and the user's trust for the next lure.</p>
+    </div>
+  </section>
+
+  <hr class="thick">
+
+  <!-- Technical Details -->
+  <section class="section" id="tech">
+    <h2>Technical Details</h2>
+
+    <div class="tech-card">
+      <h3>Card 1 — Authentication Observation</h3>
+      <p>Admin / Admin@101011 reached a dashboard. That is an observation, not a verdict. Four explanations remain possible:</p>
+      <ul>
+        <li>Demo credentials built into the app for show</li>
+        <li>A hardcoded test account left in the build</li>
+        <li>Weak or missing password validation</li>
+        <li>Registration logic that fails open</li>
+      </ul>
+      <a href="#" data-toggle="tech1-more">Show more →</a>
+      <div class="more" id="tech1-more">
+        <strong>Why this matters:</strong> A reward app that lets a user in with a guessable admin-style login is either careless or deceptive. But calling it a "vulnerability" without testing the login logic would be overreach — and this report does not overreach.
+      </div>
+    </div>
+
+    <div class="tech-card">
+      <h3>Card 2 — WhatsApp Linked Devices</h3>
+      <p>Linking a device gives it access to chats, contacts, and the ability to act as the user. The app opened this flow during a reward process — a step with no legitimate connection to earning money.</p>
+      <ul>
+        <li>Linked devices can read messages and contacts</li>
+        <li>An unknown device can intercept or impersonate</li>
+        <li>Users rarely check this list</li>
+        <li>Removal is simple once you know where to look</li>
+      </ul>
+      <a href="#" data-toggle="tech2-more">Show more →</a>
+      <div class="more" id="tech2-more">
+        <strong>How to check:</strong> WhatsApp → Settings → Linked Devices. Review every entry. If you do not recognise a device, log it out. Then enable two-step verification. This is a read-only check — nothing here can harm your account.
+      </div>
+    </div>
+
+    <div class="tech-card">
+      <h3>Card 3 — Call &amp; SMS Forwarding</h3>
+      <p>Forwarding silently redirects incoming calls or texts to another number. The app prompted an automated flow to set this up. A reward app that needs your OTP stream is not paying you — it is reading your verification codes.</p>
+      <ul>
+        <li>Forwarded SMS can include bank and UPI OTPs</li>
+        <li>Forwarded calls can expose private conversations</li>
+        <li>Forwarding is often invisible after setup</li>
+        <li>Your mobile operator can help reverse it</li>
+      </ul>
+      <a href="#" data-toggle="tech3-more">Show more →</a>
+      <div class="more" id="tech3-more">
+        <strong>The safety rule:</strong> Never forward calls or SMS to a number you do not own. This report deliberately omits any forwarding commands or setup steps. If you suspect forwarding is active, contact your mobile operator directly to review and disable it.
+      </div>
+    </div>
+  </section>
+
+  <hr class="thick">
+
+  <!-- Red Flags -->
+  <section class="section" id="redflags">
+    <h2>Red Flags</h2>
+    <p style="font-style:italic;margin-bottom:6px;"><span class="blink">⚠ WARNING ⚠</span> Six signals that say STOP.</p>
+
+    <div class="redflag-box">
+      <h3>⚠️ Unrealistic Reward Promises</h3>
+      <p>₹500 in 24 hours for simple taps is a classic lure. Real payouts have terms, delays, and a trail.</p>
+    </div>
+    <div class="redflag-box">
+      <h3>⚠️ Unnecessary Account Linking</h3>
+      <p>A reward app has no reason to touch WhatsApp Linked Devices. The request itself is the evidence.</p>
+    </div>
+    <div class="redflag-box">
+      <h3>⚠️ Unknown Forwarding Requests</h3>
+      <p>Any prompt to forward calls or SMS to another number is a serious security concern — full stop.</p>
+    </div>
+    <div class="redflag-box">
+      <h3>⚠️ Unclear Developer Identity</h3>
+      <p>No developer name, no company, no privacy policy. An app that hides who made it has a reason to hide.</p>
+    </div>
+    <div class="redflag-box">
+      <h3>⚠️ Excessive Permissions</h3>
+      <p>If the app asks for SMS, call, and accessibility access for a "reward," the permissions are the product.</p>
+    </div>
+    <div class="redflag-box">
+      <h3>⚠️ No Transparent Payment Verification</h3>
+      <p>No transaction ID, no status page, no support channel. The reward is a feeling, not a payment.</p>
+    </div>
+  </section>
+
+  <hr class="thick">
+
+  <!-- Safety Checklist -->
+  <section class="section" id="checklist">
+    <h2>Safety Checklist</h2>
+    <p>Work through this list. Progress: <strong id="check-counter">0 of 8 done</strong></p>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+      <div class="progress-label" id="progress-label">0%</div>
+    </div>
+    <ul class="checklist">
+      <li><label><input type="checkbox"> Check WhatsApp Linked Devices</label></li>
+      <li><label><input type="checkbox"> Remove unknown linked devices</label></li>
+      <li><label><input type="checkbox"> Ask mobile operator about active forwarding</label></li>
+      <li><label><input type="checkbox"> Review Android app permissions</label></li>
+      <li><label><input type="checkbox"> Uninstall suspicious applications</label></li>
+      <li><label><input type="checkbox"> Never share OTPs with anyone</label></li>
+      <li><label><input type="checkbox"> Call bank if financial credentials were exposed</label></li>
+      <li><label><input type="checkbox"> Save screenshots and messages as evidence</label></li>
+    </ul>
+  </section>
+
+  <hr class="thick">
+
+  <!-- Findings -->
+  <section class="section" id="findings">
+    <h2>Investigation Findings</h2>
+    <p style="font-style:italic;margin-bottom:6px;">What we know, what we don't.</p>
+    <table class="findings-table">
+      <thead>
+        <tr>
+          <th>FINDING</th>
+          <th style="width:180px;">STATUS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>₹500 reward claim</td><td class="status">Reported</td></tr>
+        <tr><td>Admin dashboard access</td><td class="status">Observed by tester</td></tr>
+        <tr><td>WhatsApp linking prompt</td><td class="status">Reported</td></tr>
+        <tr><td>Call/message forwarding prompt</td><td class="status">Reported</td></tr>
+        <tr><td>Actual account compromise</td><td class="status">Unverified</td></tr>
+        <tr><td>Actual payment of ₹500</td><td class="status">Unverified</td></tr>
+        <tr><td>App operator identity</td><td class="status">Unknown</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Evidence ideas (collapsed) -->
+    <p style="margin-top:8px;"><a href="#" id="evidence-toggle">See what evidence would look like →</a></p>
+    <div class="evidence-details" id="evidence-box">
+      <strong>Evidence ideas (text only, no images):</strong>
+      <ol>
+        <li>EV-01 APK File Info — filename, size, SHA-256 hash, install date</li>
+        <li>EV-02 Install Permission Screen — "Allow install from unknown sources" prompt</li>
+        <li>EV-03 Registration Form — username + password fields, no terms checkbox</li>
+        <li>EV-04 Dashboard After Login — "Welcome Admin" + balance "₹0"</li>
+        <li>EV-05 Reward Promise Screen — "₹500 will be credited in 24 hours" text</li>
+        <li>EV-06 WhatsApp Linked Devices Prompt — WhatsApp logo + "Link a device" screen</li>
+        <li>EV-07 Forwarding Request Screen — "Forward calls to +91XXXXXXXXXX" (blurred)</li>
+        <li>EV-08 Final Confirmation — "Complete! ₹500 arriving soon"</li>
+        <li>EV-09 24-Hour Later Screen — app shows same state, no payment</li>
+        <li>EV-10 Uninstall / App Info — Android app info screen, package name</li>
+      </ol>
+    </div>
+  </section>
+
+  <hr class="thick">
+
+
+  <hr class="thick">
+
+  <!-- Evidence Gallery -->
+  <section class="section" id="evidence">
+    <h2>Evidence Gallery</h2>
+    <p style="font-style:italic;margin-bottom:6px;">Placeholder frames only. No real screenshots are published. These boxes mark where evidence would appear if it were safe to share.</p>
+    <table class="cards-table">
+      <tr>
+        <td><div class="card-title">EV-01</div><div style="border:1px dashed #00ff66;height:80px;margin:4px 0;text-align:center;line-height:80px;color:#00cc55;font-size:11px;">[screenshot placeholder]</div><div class="card-status">APK file info</div></td>
+        <td><div class="card-title">EV-02</div><div style="border:1px dashed #00ff66;height:80px;margin:4px 0;text-align:center;line-height:80px;color:#00cc55;font-size:11px;">[screenshot placeholder]</div><div class="card-status">Install prompt</div></td>
+        <td><div class="card-title">EV-03</div><div style="border:1px dashed #00ff66;height:80px;margin:4px 0;text-align:center;line-height:80px;color:#00cc55;font-size:11px;">[screenshot placeholder]</div><div class="card-status">Registration form</div></td>
+        <td><div class="card-title">EV-04</div><div style="border:1px dashed #00ff66;height:80px;margin:4px 0;text-align:center;line-height:80px;color:#00cc55;font-size:11px;">[screenshot placeholder]</div><div class="card-status">Dashboard</div></td>
+      </tr>
+      <tr>
+        <td><div class="card-title">EV-05</div><div style="border:1px dashed #00ff66;height:80px;margin:4px 0;text-align:center;line-height:80px;color:#00cc55;font-size:11px;">[screenshot placeholder]</div><div class="card-status">Reward promise</div></td>
+        <td><div class="card-title">EV-06</div><div style="border:1px dashed #00ff66;height:80px;margin:4px 0;text-align:center;line-height:80px;color:#00cc55;font-size:11px;">[screenshot placeholder]</div><div class="card-status">WhatsApp link</div></td>
+        <td><div class="card-title">EV-07</div><div style="border:1px dashed #00ff66;height:80px;margin:4px 0;text-align:center;line-height:80px;color:#00cc55;font-size:11px;">[screenshot placeholder]</div><div class="card-status">Forwarding prompt</div></td>
+        <td><div class="card-title">EV-08</div><div style="border:1px dashed #00ff66;height:80px;margin:4px 0;text-align:center;line-height:80px;color:#00cc55;font-size:11px;">[screenshot placeholder]</div><div class="card-status">Final confirm</div></td>
+      </tr>
+      <tr>
+        <td><div class="card-title">EV-09</div><div style="border:1px dashed #00ff66;height:80px;margin:4px 0;text-align:center;line-height:80px;color:#00cc55;font-size:11px;">[screenshot placeholder]</div><div class="card-status">24h later</div></td>
+        <td><div class="card-title">EV-10</div><div style="border:1px dashed #00ff66;height:80px;margin:4px 0;text-align:center;line-height:80px;color:#00cc55;font-size:11px;">[screenshot placeholder]</div><div class="card-status">App info</div></td>
+        <td colspan="2" style="vertical-align:middle;color:#00cc55;font-size:12px;">All frames are placeholders. Real evidence is withheld for safety and privacy.</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <h2>About the Researcher</h2>
+    <div class="about-box">
+      <div class="avatar">🕵️</div>
+      <h3>RAJ GAUTAM</h3>
+      <div class="role">Independent Digital Security Researcher</div>
+      <p>An independent effort to document suspicious digital services, investigate questionable application behaviour, and promote cybersecurity awareness.</p>
+      <p style="margin-top:6px;"><a href="https://github.com/Rg100152" target="_blank" rel="noopener">🔗 GitHub: https://github.com/Rg100152</a></p>
+      <hr class="thick">
+      <p style="font-size:12px;font-style:italic;">Disclaimer: This investigation is for educational awareness only. Observations come from a single testing session and may not represent the full behaviour of the application. No malicious files, phone numbers, or interception instructions are published.</p>
+    </div>
+  </section>
+
+  <hr class="thick">
+
+  <!-- Footer -->
+  <div class="footer" id="footer">
+    <div><strong>THE ₹500 TRAP</strong></div>
+    <div>Independent Digital Safety Investigation</div>
+    <div>Research &amp; Documentation: Raj Gautam</div>
+    <div style="margin:4px 0;font-style:italic;">"Think Before You Trust. Verify Before You Connect."</div>
+    <div class="hit-counter">You are visitor number: 001337</div>
+    <div>© 2005 The ₹500 Trap (last updated 2025)</div>
+    <div>Best viewed in 1024 × 768</div>
+    <div>Powered by HTML, CSS, and common sense</div>
+    <div class="badge-row">
+      <span class="badge">Powered by HTML</span>
+      <span class="badge">No JS? No site</span>
+    </div>
+    <div style="margin-top:6px;">
+      <button class="btn" id="guestbook-btn" aria-label="Sign guestbook">Sign my guestbook (coming soon)</button>
+    </div>
+  </div>
+
+</td>
+</tr>
+</table>
+
+</div>
+
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑ Top</button>
+
+<script src="script.js"></script>
+</body>
+</html>
